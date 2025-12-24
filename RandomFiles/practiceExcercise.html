@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice Exercise</title>
+    <style>
+        body{
+            text-align: center;
+        }
+        button{
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>Part 1 and Part 2</h1>
+    <label for="name">Enter Your Name:</label>
+    <input type="text" id="name" placeholder="Example. Prateek"> 
+    <br>
+    <br>
+    <button onclick="wish()">Wish</button>
+    <h1 id="wish"></h1>
+
+    <hr>
+
+    <h1>Part 3</h1>
+
+    <button id="count-button" onclick="increaseCount()"><h1 id="count">0</h1></button>
+    <br>
+    <br>
+    <button onclick="resetLocals()">Reset</button>
+    <script>
+        function wish(){
+            let time = new Date();
+            let hour = time.getHours();
+            let message;
+            let name = document.getElementById('name').value;
+            if(hour>=4 && hour<12){
+                message = `Good Morining! ${name}`
+            }else if(hour>=12 && hour<16){
+                message = `Good Afternoon! ${name}`;
+            }else if(hour>=16 && hour<=19){
+                message = `Good Evening! ${name}`;
+            }else{
+                message = `Good Night! ${name}`;
+            }
+            document.querySelector('#wish').innerText = message;
+        }
+
+        let count = Number(localStorage.getItem('Number of clicks')) || 0;
+        document.querySelector('#count').innerText = count;
+        function increaseCount(){
+            count++;
+            localStorage.setItem('Number of clicks', count);
+            document.querySelector('#count').innerText = count;
+            if(count%2==0){
+                document.getElementById('count').style.color = 'green';
+            }else if(count%2!=0){
+                document.getElementById('count').style.color = 'red';
+            }
+        }
+
+        function resetLocals(){
+            count = 0;
+            localStorage.clear();
+            document.querySelector('#count').innerText = 0;
+            document.getElementById('count').style.color = 'black';
+        }
+    </script>
+</body>
+</html>
